@@ -1,0 +1,10 @@
+Changelog: 
+
+v0.11:
+- Added missing .exe binary
+- Made some minor text output changes
+- Added forgotten <ctime> header that is resposible for srand correct working
+ 
+
+v0.2:
+- You're not allowed to input the same guess number twice anymore

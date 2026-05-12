@@ -3,6 +3,7 @@
 #include <limits>
 #include <climits>
 #include <ctime>
+#include <algorithm>
 
 using namespace std;
 
@@ -51,13 +52,29 @@ int main(){
 	do{
 		do{
 			cin >> guess;
+			
+			auto iterator = find(tried.begin(), tried.end(), guess);
+			
 			if (!(cin)){
 				cin.clear();
 				cin.ignore(numeric_limits<streamsize>::max(), '\n');
 				cout << "Invalid Input\n";
 				continue;
 			}
-		}while(guess < 1 || guess > limit);
+			else if (guess < 1 || guess > limit){
+				cout << "The guess is beyond defined limits\n";
+				continue;
+			}
+			else if (iterator != tried.end()){
+				cout << "You have already tried number " << guess << " before\n";
+				continue;
+			}
+			else
+			{
+				break;
+			}
+		}while(true);
+		
 		if (guess != r){
 			tries--;
 			
