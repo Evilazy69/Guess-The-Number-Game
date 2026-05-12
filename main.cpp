@@ -11,8 +11,9 @@ int main(){
 	
 	srand(time(NULL));
 	
-	vector<short> tried;
+	vector<short> triedlist;
 	unsigned short tries;
+	unsigned short tried = 0;
 	short limit;
 	short guess;
 	
@@ -53,7 +54,7 @@ int main(){
 		do{
 			cin >> guess;
 			
-			auto iterator = find(tried.begin(), tried.end(), guess);
+			auto iterator = find(triedlist.begin(), triedlist.end(), guess);
 			
 			if (!(cin)){
 				cin.clear();
@@ -65,7 +66,7 @@ int main(){
 				cout << "The guess is beyond defined limits\n";
 				continue;
 			}
-			else if (iterator != tried.end()){
+			else if (iterator != triedlist.end()){
 				cout << "You have already tried number " << guess << " before\n";
 				continue;
 			}
@@ -77,17 +78,18 @@ int main(){
 		
 		if (guess != r){
 			tries--;
+			tried++;
 			
 			if (tries == 0){
 				cout << "You ran out of tries!\n";
 				return 0;
 			}
-			tried.push_back(guess);
+			triedlist.push_back(guess);
 			cout << "\nYou've got " << tries << " tries left.\n";
 			
 			cout << "Tried previously: { ";
-			for (unsigned int i = 0; i < tried.size(); i++){
-				cout << tried.at(i) << ' ';
+			for (unsigned int i = 0; i < triedlist.size(); i++){
+				cout << triedlist.at(i) << ' ';
 			}
 			cout << "}\n";
 		}
@@ -95,6 +97,8 @@ int main(){
 			cout << "\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\n";
 			
 			cout << "Congrats! You guessed right! The number was indeed " << r << "\n\n";
+			
+			cout << "You guessed in " << tried << " tries\n\n";
 			
 			cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\n\n";
 		}

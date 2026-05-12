@@ -8,3 +8,6 @@ v0.11:
 
 v0.2:
 - You're not allowed to input the same guess number twice anymore
+
+v0.21:
+- Added the counter that shows the number of tries used before guessing the correct number
